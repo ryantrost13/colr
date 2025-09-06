@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>colr — choose your colr</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: #f5efd9;
+    font-family: 'Press Start 2P', monospace;
+    color: #1e1e1e;
+    margin: 0;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+  h1 {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+  }
+  /* Tab bar */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .tab-button {
+    background: #e4d0aa;
+    border: 4px solid #c5b08a;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #1e1e1e;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+  }
+  .tab-button.active {
+    background: #c5b08a;
+  }
+  /* Selection section */
+  .table-section {
+    background: #e4d0aa;
+    border-top: 4px solid #c5b08a;
+    border-bottom: 4px solid #c5b08a;
+    padding: 4rem 1rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .orb-container {
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    padding: 0.5rem;
+  }
+  .orb-container .orb-name {
+    margin-top: 1rem;
+    font-size: 1.6rem;
+  }
+  .orb-container img {
+    width: 200px;
+    height: 200px;
+    image-rendering: pixelated;
+    transition: transform 0.2s;
+  }
+  .orb-container.selected img {
+    transform: scale(1.1);
+  }
+  .orb-container .ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid transparent;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+  .orb-container.selected .ring.red { border-color: #E64A3A; }
+  .orb-container.selected .ring.blue { border-color: #2F6BD1; }
+  .orb-container.selected .ring.green { border-color: #2DBD5B; }
+  .message-box {
+    background: #ffffff;
+    border: 4px solid #cccccc;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    min-height: 4rem;
+    font-size: 1.2rem;
+    white-space: pre-line;
+  }
+  .buttons {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .buttons button {
+    font-family: 'Press Start 2P', monospace;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #ffffff;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+  }
+  .confirm-btn.red { background: #E64A3A; }
+  .confirm-btn.blue { background: #2F6BD1; }
+  .confirm-btn.green { background: #2DBD5B; }
+  .swap-btn { background: #333333; }
+  .hidden { display: none; }
+  /* Info sections */
+  .tab-section {
+    display: none;
+    background: #ffffff;
+    border: 4px solid #cccccc;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+  }
+  .tab-section h2 {
+    font-size: 2rem;
+    /* extra spacing below headings for readability */
+    margin-bottom: 2rem;
+  }
+  .tab-section p {
+    /* increase bottom margin for better separation */
+    margin-bottom: 2rem;
+    line-height: 1.4;
+  }
+  .tab-section ul {
+    margin-left: 1.5rem;
+    /* increased bottom margin for spacing */
+    margin-bottom: 2rem;
+  }
+  /* add spacing between bullet items for readability */
+  .tab-section ul li {
+    margin-bottom: 0.8rem;
+  }
+
+  /* Responsive styles */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2.5rem;
+    }
+    .tab-bar {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tab-button {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.8rem;
+    }
+    .table-section {
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    .orb-container img {
+      width: 40vw;
+      height: 40vw;
+      max-width: 150px;
+      max-height: 150px;
+    }
+    .orb-container .ring {
+      width: 40vw;
+      height: 40vw;
+      max-width: 150px;
+      max-height: 150px;
+      border-width: 4px;
+    }
+    .orb-container .orb-name {
+      font-size: 1.2rem;
+    }
+    .message-box {
+      font-size: 1rem;
+      padding: 1rem;
+    }
+    .buttons button {
+      font-size: 1rem;
+      padding: 0.8rem 1.5rem;
+    }
+    .tab-section {
+      font-size: 1rem;
+      padding: 1.5rem;
+    }
+    .tab-section h2 {
+      font-size: 1.5rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>colr</h1>
+    <nav class="tab-bar">
+      <button class="tab-button active" data-tab="select">Select Orb</button>
+      <button class="tab-button" data-tab="whitepaper">Whitepaper</button>
+      <button class="tab-button" data-tab="gameplay">Gameplay</button>
+      <button class="tab-button" data-tab="tokenomics">Tokenomics</button>
+    </nav>
+    <!-- Selection section -->
+    <div id="select" class="tab-section-select">
+      <div class="table-section">
+        <div class="orb-container" data-color="red">
+          <div class="ring red"></div>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAE6klEQVR4nO3cy24dRRQFUF/kT7gTyCgYAbF5KBCBQPw6ZAKxADmOeISXQHzA/YcwRXJpq5wud53bXmtonXYf2d4qbXX77k5o2u/3r2bvMNvhcNjN3mG2N2YvAJUJCAQCAoGAQHDvSpjyPd6Wy7wTBAIBgUBAIBAQCDZTrpTv+o6xzDtBIBAQCAQEAgGBoHxpqlS+Ly8edM3tdn0/1tbckmuXzD158W/X3BoqlXknCAQCAoGAQCAgEJQpQycn6xTyZ+dvdc2tUZZnFfLRc588/6drbolZxd0JAoGAQCAgEAgIBNNKukI+b5c15h5f/d01t8Qaxd0JAoGAQCAgEAgIBKuU9NGF/LtHb974WqXSWmmX6nMf//hX17W9Rhd3JwgEAgKBgEAgIBAML+kK+bxdtjL30Q9/dl3ba0lxd4JAICAQCAgEAgLBopKukM/bZctzLbOKuxMEAgGBQEAgEBAIppV0hdzc0ms//P6P176Hkg4DCAgEAgKBgEBw2js4+ql5pfJYaZctz826R0vr77lV3J0gEAgIBAICgYBA0N18lpR0n7J+/+Zm7XJx+dutdvo/JR1uSUAgEBAIBASCZhtSyM3dZq7SLq2582cvu65tcYJAICAQCAgEAgJB9+vuSyjk25mrtMvoV+BbnCAQCAgEAgKBgEBweoz/a169FG5lrtIus4q7EwQCAYFAQCAQEAh2S0r65cWDvpso5OXnKu2yxtz73/7Sda0TBAIBgUBAIBAQCIa/7q6Q15+rtEuln0GLEwQCAYFAQCAQEAgWlXSFvP5cpV2qz7U4QSAQEAgEBAIBgWCVJ+nVy9lW5irtUn2ulxMEAgGBQEAgEBAIhj9Jr17OtjJXaZetzLU4QSAQEAgEBAIBgWDa6+7mFPKZc72cIBAICAQCAoGAQFDqg+PM1drlvs21OEEgEBAIBAQCAYHAk/SJc5V22fKckg53REAgEBAIBAQCT9JXmqu0y5bnvO4OKxIQCAQEAgGBwJP0O5irtMuW57zuDpMJCAQCAoGAQOBJ+sK5Srtsec4Hx0FBAgKBgEAgIBDs9vv9q5Hf8Orxw5s3KVT2lsxV2mXLc6Pvcfb0umuuxQkCgYBAICAQCAgEp4fD4UbTWVLcK5W9JXOVdtnyXKXfb4sTBAIBgUBAIBAQCIa/7t5SqRT2qr7zMc5V+v32coJAICAQCAgEAgJBd8tZ8nT9+tOzmzcuVNgqFdmtzM3a5e1vnnfNtbTeKnGCQCAgEAgIBAICwSolveXFk3duLqOQH+XcMRbyFiUdbklAIBAQCAQEgu7X3av/7/oa9zBXa5clWn/PLU4QCAQEAgGBQEAgWNR8Rj9d/+mzd1/72url8RjnKu3y8Ourrmt7KekwgIBAICAQCAgEwz95a43iXqk8bmWu0i6zCnmLEwQCAYFAQCAQEAju/uOxT8YX958/f+/G1yqVzOpzlXapVMhbnCAQCAgEAgKBgECwSklvGV3cW3794lHXXKXSOnpuKx/q1jK6kLc4QSAQEAgEBAIBgWBaSW9Zo7i//PK8a65S0e6dU8jHc4JAICAQCAgEAgJBqZLeskZx7/X7Vx90zR1jIT97et01t4ZZhbzFCQKBgEAgIBAICARlytBSlco8bZXKdy8nCAQCAoGAQCAgEBxdaVpKmR/vGMt3LycIBAICgYBAICAQ/Af9OqavEeQe+gAAAABJRU5ErkJggg==" alt="Red Orb">
+          <div class="orb-name" style="color:#E64A3A;">Red</div>
+        </div>
+        <div class="orb-container" data-color="blue">
+          <div class="ring blue"></div>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAE90lEQVR4nO3cwY5lUxQG4LpSY3pwI4QQL9F6IgQh6JGQFuLN6IkQhKBHQgjxEvRECELcd2hjuTt/dvXZdfa6p75vWFmnzkpV/dn5c07d3RlN+/3+3uwdZjscDrvZO8z2wOwFoDIBgUBAIBAQCK5cCVO+x9tymXeCQCAgEAgIBAICwWbKlfJd3ymWeScIBAICgYBAICAQlC9Nlcr3tZt3uuZ2u74fa2tuybVL5v794pWuuTVUKvNOEAgEBAIBgUBAIChThs7O1inkD732VdfcGmV5ViEfPffP5y93zS0xq7g7QSAQEAgEBAIBgWBaSVfI5+2yxtzfn73UNbfEGsXdCQKBgEAgIBAICASrlPTRhfzBV788+lql0lppl+pzf336Yte1vUYXdycIBAICgYBAICAQDC/pCvm8XbYy9+cnL3Rd22tJcXeCQCAgEAgIBAICwaKSrpDP22XLcy2zirsTBAIBgUBAIBAQCKaVdIXc3NJr//j4+fu+h5IOAwgIBAICgYBAcN47OPqpeaXyWGmXLc/NukdL6++5VdydIBAICAQCAoGAQNDdfJaUdJ+yfvXmZu3y+0fPXWSl/1HS4YIEBAIBgUBAIGi2IYXc3EXmKu3Smvvtw2e7rm1xgkAgIBAICAQCAkH36+5LKOTbmau0y+hX4FucIBAICAQCAoGAQHB+iv9rXr0UbmWu0i6zirsTBAIBgUBAIBAQCHZLSvq1m3f6bqKQl5+rtMsac79+8EzXtU4QCAQEAgGBQEAgGP66u0Jef67SLpV+Bi1OEAgEBAIBgUBAIFhU0hXy+nOVdqk+1+IEgUBAIBAQCAQEglWepFcvZ1uZq7RL9bleThAIBAQCAYFAQCAY/iS9ejnbylylXbYy1+IEgUBAIBAQCAQEgmmvu5tTyGfO9XKCQCAgEAgIBAICQakPjjNXa5erNtfiBIFAQCAQEAgEBAJP0ifOVdply3NKOlwSAYFAQCAQEAg8SV9prtIuW57zujusSEAgEBAIBAQCT9IvYa7SLlue87o7TCYgEAgIBAICgSfpC+cq7bLlOR8cBwUJCAQCAoGAQLDb7/f3Rn7Dh1//+vgmhcrekrlKu2x5bvQ97t6+0TXX4gSBQEAgEBAIBASC88PhcNR0lhT3SmVvyVylXbY8V+n32+IEgUBAIBAQCAQEguGvu7dUKoW9qu98inOVfr+9nCAQCAgEAgKBgEDQ3XKWPF1/5I1vjm9cqLBVKrJbmZu1yy/vP90119J6q8QJAoGAQCAgEAgIBKuU9JZH3/z2eBmF/CTnTrGQtyjpcEECAoGAQCAgEHS/7l79f9fXuIe5Wrss0fp7bnGCQCAgEAgIBAICwaLmM/rp+mO3vrvva6uXx1Ocq7TLz+9d77q2l5IOAwgIBAICgYBAMPyTt9Yo7pXK41bmKu0yq5C3OEEgEBAIBAQCAYHg8j8e+2x8cX/8re+PvlapZFafq7RLpULe4gSBQEAgEBAIBASCVUp6y+ji3vLE2z90zVUqraPntvKhbi2jC3mLEwQCAYFAQCAQEAimlfSWNYr7k+/82DVXqWj3zink4zlBIBAQCAQEAgGBoFRJb1mjuPd66t2fuuZOsZDfvX2ja24Nswp5ixMEAgGBQEAgEBAIypShpSqVedoqle9eThAIBAQCAYFAQCA4udK0lDI/3imW715OEAgEBAIBgUBAIPgPIZ2mr7A+clwAAAAASUVORK5CYII=" alt="Blue Orb">
+          <div class="orb-name" style="color:#2F6BD1;">Blue</div>
+        </div>
+        <div class="orb-container" data-color="green">
+          <div class="ring green"></div>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAE9UlEQVR4nO3cwYocVRQG4GmZpWbVKIrie2hWoihJXIhixOCbaVaiKElciKKi+B6ajShRtH2GuBX68nMndafu6ZrvWw6npg4z83P5qZrendG03+8fz95htsPhsJu9w2xPzV4AKhMQCAQEAgGB4MqVMOV7vC2XeScIBAICgYBAICAQbKZcKd/1nWKZd4JAICAQCAgEAgJB+dJUqXxfu3u9a2636/uxtuaWXLtk7t+Pfu6aW0OlMu8EgUBAIBAQCAQEgjJl6OxsnUL+zCevds2tUZZnFfLRc//c+alrbolZxd0JAoGAQCAgEAgIBNNKukI+b5c15v7+8MeuuSXWKO5OEAgEBAIBgUBAIFilpI8u5E9//MrR1yqV1kq7VJ/764Mfuq7tNbq4O0EgEBAIBAQCAYFgeElXyOftspW5P29/33VtryXF3QkCgYBAICAQCAgEi0q6Qj5vly3Ptcwq7k4QCAQEAgGBQEAgmFbSFXJzS6999P53T3wPJR0GEBAIBAQCAYHgvHdw9FPzSuWx0i5bnpt1j5bW33OruDtBIBAQCAQEAgGBoLv5LCnpPmX96s3N2uWP97690E7/p6TDBQkIBAICgYBA0GxDCrm5i8xV2qU19/u733Rd2+IEgUBAIBAQCAQEgu7X3ZdQyLczV2mX0a/AtzhBIBAQCAQEAgGB4PwU/9e8eincylylXWYVdycIBAICgYBAICAQ7JaU9Gt3r/fdRCEvP1dplzXmfnvn665rnSAQCAgEAgKBgEAw/HV3hbz+XKVdKv0MWpwgEAgIBAICgYBAsKikK+T15yrtUn2uxQkCgYBAICAQCAgEqzxJr17OtjJXaZfqc72cIBAICAQCAoGAQDD8SXr1craVuUq7bGWuxQkCgYBAICAQCAgE0153N6eQz5zr5QSBQEAgEBAIBASCUh8cZ67WLldtrsUJAoGAQCAgEAgIBJ6kT5yrtMuW55R0uCQCAoGAQCAgEHiSvtJcpV22POd1d1iRgEAgIBAICASepF/CXKVdtjzndXeYTEAgEBAIBAQCT9IXzlXaZctzPjgOChIQCAQEAgGBYLff7x+P/Ib7T187vkmhsrdkrtIuW54bfY+Htx50zbU4QSAQEAgEBAIBgeD8cDgcNZ0lxb1S2VsyV2mXLc9V+v22OEEgEBAIBAQCAYFg+OvuLZVKYa/qO5/iXKXfby8nCAQCAoGAQCAgEHS3nCVP15/97PXjGxcqbJWK7FbmZu3y6837XXMtrbdKnCAQCAgEAgKBgECwSklvee7zN46XUchPcu4UC3mLkg4XJCAQCAgEAgJB9+vu1f93fY17mKu1yxKtv+cWJwgEAgKBgEAgIBAsaj6jn64//8WbT3xt9fJ4inOVdvnlxr2ua3sp6TCAgEAgIBAICATDP3lrjeJeqTxuZa7SLrMKeYsTBAIBgUBAIBAQCC7/47HPxhf3F7586+hrlUpm9blKu1Qq5C1OEAgEBAIBgUBAIFilpLeMLu4tL9670TVXqbSOntvKh7q1jC7kLU4QCAQEAgGBQEAgmFbSW9Yo7i/dv9k1V6lo984p5OM5QSAQEAgEBAIBgaBUSW9Zo7j3evmrt7vmTrGQP7z1oGtuDbMKeYsTBAIBgUBAIBAQCMqUoaUqlXnaKpXvXk4QCAQEAgGBQEAgOLnStJQyP94plu9eThAIBAQCAYFAQCD4D7zLpq9bFa6xAAAAAElFTkSuQmCC" alt="Green Orb">
+          <div class="orb-name" style="color:#2DBD5B;">Green</div>
+        </div>
+      </div>
+      <div class="message-box" id="message">Choose your colr orb.</div>
+      <div class="buttons">
+        <button id="confirmBtn" class="confirm-btn hidden">Confirm</button>
+        <button id="swapBtn" class="swap-btn hidden">Swap</button>
+      </div>
+    </div>
+    <!-- Whitepaper section -->
+    <div id="whitepaper" class="tab-section">
+      <h2>Whitepaper</h2>
+      <p><em>Welcome to the next big GameFi adventure.</em> <strong>colr</strong> is an upcoming nostalgia‑inspired staking game built on the Base network. While the <strong>colr</strong> tokens have not yet launched, this whitepaper gives you a first look at how the world of colr will work. Choose your type, learn the mechanics, and get ready to join when the tokens drop!</p>
+      <p>Players align with one of three types — <span style="color:#E64A3A;">Red</span>, <span style="color:#2F6BD1;">Blue</span>, or <span style="color:#2DBD5B;">Green</span> — each represented by a <strong>colr</strong> token.</p>
+      <p>The core gameplay revolves around a <em>Rock–Paper–Scissors</em> loop: Red beats Green, Green beats Blue, and Blue beats Red. Each type stakes into communal pools, and nightly battles determine which colr dominates. How much is staked on each colr determines how the RPS triangle changes. With enough stake, type disadvantages can be overcome on any given battle.</p>
+      <p>Key features include:</p>
+      <ul>
+        <li>Nightly battles weighted by total staked value and type matchups.</li>
+        <li>Future type additions and balancing changes.</li>
+        <li>Type‑aligned staking rewards and redistribution based on battle outcomes.</li>
+        <li>Individual levels based on amount staked that help influence the overall outcome.</li>
+      </ul>
+      <p>This project aims to combine nostalgic gameplay with modern DeFi mechanics, encouraging community participation and healthy competition while scaling directly through player involvement.</p>
+    </div>
+    <!-- Gameplay section -->
+    <div id="gameplay" class="tab-section">
+      <h2>Gameplay</h2>
+      <p>Choose your <strong>colr</strong> and stake tokens to align with the type. Each night, the colrs face off:</p>
+      <ul>
+        <li><strong>Select and stake:</strong> Deposit your <strong>colr</strong> token into its pool. More staked value increases your type’s chances and contributes to your individual <strong>colr</strong> level for that type.</li>
+        <li><strong>Nightly battles:</strong> At a fixed time each day, Red battles Green, Green battles Blue, and Blue battles Red. Odds are influenced by TVL and the initial type triangle. These battles will expand with additional types joining the game.</li>
+        <li><strong>Win and redistribute:</strong> Winners receive boosted emissions through a share of losing pools. Your rewards scale with your contribution.</li>
+        <li><strong>Staking improves your individual XP:</strong> Staking improves your individual XP for that type, unlocking surprising and exciting future advantages for both individual rewards and main battle impacts.</li>
+      </ul>
+    </div>
+    <!-- Tokenomics section -->
+    <div id="tokenomics" class="tab-section">
+      <h2>Tokenomics</h2>
+      <p>An ERC‑20 token for each type powers the ecosystem:</p>
+      <ul>
+        <li><strong>$RED</strong> – Red type token.</li>
+        <li><strong>$BLUE</strong> – Blue type token.</li>
+        <li><strong>$GREEN</strong> – Green type token.</li>
+      </ul>
+      <p>Tokens are launched via Clanker v4 on Base, with a fair launch.</p>
+      <p>Staking tokens not only supports your type but also earns you yield through nightly battles. Future mechanics may include evolutions, additional types and expanded battle mechanics influenced by TVL.</p>
+    </div>
+  </div>
+<script>
+  // Tab navigation
+  const tabButtons = document.querySelectorAll('.tab-button');
+  const selectSection = document.getElementById('select');
+  const infoSections = document.querySelectorAll('.tab-section');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      // update active class
+      tabButtons.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.getAttribute('data-tab');
+      // show/hide sections
+      if (tab === 'select') {
+        selectSection.style.display = '';
+        infoSections.forEach(sec => { if (sec.id !== 'select') sec.style.display = 'none'; });
+      } else {
+        selectSection.style.display = 'none';
+        infoSections.forEach(sec => {
+          if (sec.id === tab) {
+            sec.style.display = 'block';
+          } else {
+            if (sec.id !== 'select') sec.style.display = 'none';
+          }
+        });
+      }
+    });
+  });
+
+  // Orb selection logic (same as before)
+  const orbContainers = document.querySelectorAll('.orb-container');
+  const messageBox = document.getElementById('message');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const swapBtn = document.getElementById('swapBtn');
+  let selectedColor = null;
+
+  orbContainers.forEach(container => {
+    container.addEventListener('click', function() {
+      orbContainers.forEach(o => o.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedColor = this.getAttribute('data-color');
+      let desc = '';
+      if (selectedColor === 'red') {
+        desc = 'The Red orb embodies fire and aggression.';
+      } else if (selectedColor === 'blue') {
+        desc = 'The Blue orb embodies water and adaptability.';
+      } else if (selectedColor === 'green') {
+        desc = 'The Green orb embodies nature and growth.';
+      }
+      messageBox.innerHTML = desc + '<br>Click Confirm to choose.';
+      confirmBtn.className = 'confirm-btn ' + selectedColor;
+      confirmBtn.classList.remove('hidden');
+      swapBtn.classList.add('hidden');
+    });
+  });
+
+  confirmBtn.addEventListener('click', function() {
+    if (!selectedColor) return;
+    messageBox.textContent = 'You chose the ' + selectedColor + ' orb! Prepare to stake.';
+    confirmBtn.classList.add('hidden');
+    swapBtn.classList.remove('hidden');
+    let url = '';
+    if (selectedColor === 'red') {
+      url = 'https://colr.fun/swap/red';
+    } else if (selectedColor === 'blue') {
+      url = 'https://colr.fun/swap/blue';
+    } else if (selectedColor === 'green') {
+      url = 'https://colr.fun/swap/green';
+    }
+    swapBtn.onclick = function() { window.location.href = url; };
+  });
+</script>
+</body>
+</html>
